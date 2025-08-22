@@ -4,7 +4,9 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import 'react-native-reanimated';
 
+import GlobalLoading from '@/components/global_loading/global_loading';
 import { useColorScheme } from '@/hooks/useColorScheme';
+import { LoadingProvider } from '@/provider/loading_provider';
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
@@ -19,11 +21,16 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
-      </Stack>
-      <StatusBar style="auto" />
+      <LoadingProvider>
+        <Stack >
+          <Stack.Screen name="index" options={{ headerShown: false }} />
+        </Stack>
+        <StatusBar style="auto" />
+        <GlobalLoading />
+
+      </LoadingProvider>
+
     </ThemeProvider>
   );
 }
+

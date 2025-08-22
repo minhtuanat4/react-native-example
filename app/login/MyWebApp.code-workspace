@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "MyWebApp",
+			"path": "../.."
+		},
+		{
+			"name": "app_storage",
+			"path": "../../../first_app/app_storage"
+		}
+	],
+	"settings": {}
+}
