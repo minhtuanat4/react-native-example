@@ -14,7 +14,7 @@ export default function Index() {
         const timer = setTimeout(() => {
             // Navigate to the home tab after 2 seconds
             setIsLoading(false);
-        }, 1500);
+        }, 500);
         return () => clearTimeout(timer); // Cleanup the timer on unmount
     }, []);
     const handleSingIn = () => {
